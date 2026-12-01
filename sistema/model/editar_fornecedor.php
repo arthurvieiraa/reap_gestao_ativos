@@ -10,12 +10,22 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $cnpj = $_POST["cnpj"];
     $telefone = $_POST["telefone"];
 
-    $stmt = $conn->prepare("UPDATE fornecedor SET nome = ?, cnpj = ?, telefone = ? WHERE id_fornecedor = ?");
-    $stmt->bind_param("sssi", $nome, $cnpj, $telefone, $id);
+    // verifica se o CNPJ já é de outro fornecedor
+    $stmt = $conn->prepare("SELECT * FROM fornecedor WHERE cnpj = ? AND id_fornecedor <> ?");
+    $stmt->bind_param("si", $cnpj, $id);
     $stmt->execute();
+    $resultado = $stmt->get_result();
 
-    header("Location: ../fornecedores.php");
-    exit;
+    if ($resultado->num_rows > 0) {
+        $erro = "Já existe um fornecedor com este CNPJ";
+    } else {
+        $stmt = $conn->prepare("UPDATE fornecedor SET nome = ?, cnpj = ?, telefone = ? WHERE id_fornecedor = ?");
+        $stmt->bind_param("sssi", $nome, $cnpj, $telefone, $id);
+        $stmt->execute();
+
+        header("Location: ../fornecedores.php");
+        exit;
+    }
 }
 
 // busca os dados do fornecedor pra preencher o formulário

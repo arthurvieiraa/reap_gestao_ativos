@@ -9,12 +9,22 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $cnpj = $_POST["cnpj"];
     $telefone = $_POST["telefone"];
 
-    $stmt = $conn->prepare("INSERT INTO fornecedor (nome, cnpj, telefone) VALUES (?, ?, ?)");
-    $stmt->bind_param("sss", $nome, $cnpj, $telefone);
+    // verifica se o CNPJ já está cadastrado
+    $stmt = $conn->prepare("SELECT * FROM fornecedor WHERE cnpj = ?");
+    $stmt->bind_param("s", $cnpj);
     $stmt->execute();
+    $resultado = $stmt->get_result();
 
-    header("Location: ../fornecedores.php");
-    exit;
+    if ($resultado->num_rows > 0) {
+        $erro = "Já existe um fornecedor com este CNPJ";
+    } else {
+        $stmt = $conn->prepare("INSERT INTO fornecedor (nome, cnpj, telefone) VALUES (?, ?, ?)");
+        $stmt->bind_param("sss", $nome, $cnpj, $telefone);
+        $stmt->execute();
+
+        header("Location: ../fornecedores.php");
+        exit;
+    }
 }
 ?>
 <!DOCTYPE html>
