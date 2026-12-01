@@ -22,6 +22,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $dados = $resultado->fetch_assoc();
 
             if (password_verify($senha, $dados["senha"])) {
+                session_regenerate_id(true); // gera um id novo de sessão depois do login
                 $_SESSION["conectado"] = true;
                 $_SESSION["nome"] = $dados["nome"];
                 $_SESSION["ultimo_acesso"] = time();
