@@ -37,15 +37,18 @@ $resultado = $conn->query(
                 <th>Fornecedor</th>
                 <th>Quantidade</th>
                 <th>Valor unitário</th>
+                <th>Valor total</th>
                 <th>Ações</th>
             </tr>
             <?php while ($row = $resultado->fetch_assoc()) { ?>
+                <?php $total = $row["quantidade"] * $row["valor_unitario"]; ?>
                 <tr>
                     <td><?php echo htmlspecialchars($row["patrimonio"]); ?></td>
                     <td><?php echo htmlspecialchars($row["nome"]); ?></td>
                     <td><?php echo htmlspecialchars($row["fornecedor"]); ?></td>
                     <td><?php echo $row["quantidade"]; ?></td>
                     <td>R$ <?php echo number_format($row["valor_unitario"], 2, ",", "."); ?></td>
+                    <td>R$ <?php echo number_format($total, 2, ",", "."); ?></td>
                     <td>
                         <a href="model/editar_ativo.php?id=<?php echo $row["id_ativo"]; ?>">Editar</a>
                         <a href="model/excluir_ativo.php?id=<?php echo $row["id_ativo"]; ?>" class="excluir" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir</a>
