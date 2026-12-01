@@ -81,6 +81,11 @@ th {
     color: white;
 }
 
+.excluir {
+    color: #c0392b;
+    margin-left: 8px;
+}
+
 .erro {
     background-color: #fdecea;
     color: #c0392b;

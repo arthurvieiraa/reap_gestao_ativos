@@ -39,6 +39,7 @@ $resultado = $conn->query("SELECT * FROM fornecedor ORDER BY nome");
                     <td><?php echo htmlspecialchars($row["telefone"]); ?></td>
                     <td>
                         <a href="model/editar_fornecedor.php?id=<?php echo $row["id_fornecedor"]; ?>">Editar</a>
+                        <a href="model/excluir_fornecedor.php?id=<?php echo $row["id_fornecedor"]; ?>" class="excluir" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir</a>
                     </td>
                 </tr>
             <?php } ?>
