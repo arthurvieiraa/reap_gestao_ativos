@@ -1,0 +1,51 @@
+<?php
+require "sessao.php";
+require "config/conexao.php";
+
+$resultado = $conn->query(
+    "SELECT ativo.*, fornecedor.nome AS fornecedor
+     FROM ativo
+     JOIN fornecedor ON fornecedor.id_fornecedor = ativo.id_fornecedor
+     ORDER BY ativo.nome"
+);
+?>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ativos</title>
+    <link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+    <div class="container">
+        <div class="menu">
+            <a href="principal.php">Início</a>
+            <a href="fornecedores.php">Fornecedores</a>
+            <a href="ativos.php">Ativos</a>
+            <a href="sair.php" class="sair">Sair</a>
+        </div>
+
+        <h1>Ativos</h1>
+
+        <table>
+            <tr>
+                <th>Patrimônio</th>
+                <th>Nome</th>
+                <th>Fornecedor</th>
+                <th>Quantidade</th>
+                <th>Valor unitário</th>
+            </tr>
+            <?php while ($row = $resultado->fetch_assoc()) { ?>
+                <tr>
+                    <td><?php echo htmlspecialchars($row["patrimonio"]); ?></td>
+                    <td><?php echo htmlspecialchars($row["nome"]); ?></td>
+                    <td><?php echo htmlspecialchars($row["fornecedor"]); ?></td>
+                    <td><?php echo $row["quantidade"]; ?></td>
+                    <td>R$ <?php echo number_format($row["valor_unitario"], 2, ",", "."); ?></td>
+                </tr>
+            <?php } ?>
+        </table>
+    </div>
+</body>
+</html>
