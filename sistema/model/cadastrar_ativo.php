@@ -11,12 +11,22 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $quantidade = $_POST["quantidade"];
     $valor_unitario = $_POST["valor_unitario"];
 
-    $stmt = $conn->prepare("INSERT INTO ativo (id_fornecedor, patrimonio, nome, quantidade, valor_unitario) VALUES (?, ?, ?, ?, ?)");
-    $stmt->bind_param("issid", $id_fornecedor, $patrimonio, $nome, $quantidade, $valor_unitario);
+    // verifica se o patrimônio já existe
+    $stmt = $conn->prepare("SELECT * FROM ativo WHERE patrimonio = ?");
+    $stmt->bind_param("s", $patrimonio);
     $stmt->execute();
+    $resultado = $stmt->get_result();
 
-    header("Location: ../ativos.php");
-    exit;
+    if ($resultado->num_rows > 0) {
+        $erro = "Já existe um ativo com este número de patrimônio";
+    } else {
+        $stmt = $conn->prepare("INSERT INTO ativo (id_fornecedor, patrimonio, nome, quantidade, valor_unitario) VALUES (?, ?, ?, ?, ?)");
+        $stmt->bind_param("issid", $id_fornecedor, $patrimonio, $nome, $quantidade, $valor_unitario);
+        $stmt->execute();
+
+        header("Location: ../ativos.php");
+        exit;
+    }
 }
 
 // fornecedores pro select

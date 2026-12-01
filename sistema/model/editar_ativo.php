@@ -12,12 +12,22 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $quantidade = $_POST["quantidade"];
     $valor_unitario = $_POST["valor_unitario"];
 
-    $stmt = $conn->prepare("UPDATE ativo SET id_fornecedor = ?, patrimonio = ?, nome = ?, quantidade = ?, valor_unitario = ? WHERE id_ativo = ?");
-    $stmt->bind_param("issidi", $id_fornecedor, $patrimonio, $nome, $quantidade, $valor_unitario, $id);
+    // verifica se o patrimônio já é de outro ativo
+    $stmt = $conn->prepare("SELECT * FROM ativo WHERE patrimonio = ? AND id_ativo <> ?");
+    $stmt->bind_param("si", $patrimonio, $id);
     $stmt->execute();
+    $resultado = $stmt->get_result();
 
-    header("Location: ../ativos.php");
-    exit;
+    if ($resultado->num_rows > 0) {
+        $erro = "Já existe um ativo com este número de patrimônio";
+    } else {
+        $stmt = $conn->prepare("UPDATE ativo SET id_fornecedor = ?, patrimonio = ?, nome = ?, quantidade = ?, valor_unitario = ? WHERE id_ativo = ?");
+        $stmt->bind_param("issidi", $id_fornecedor, $patrimonio, $nome, $quantidade, $valor_unitario, $id);
+        $stmt->execute();
+
+        header("Location: ../ativos.php");
+        exit;
+    }
 }
 
 // busca os dados do ativo pra preencher o formulário
