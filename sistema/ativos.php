@@ -28,6 +28,8 @@ $resultado = $conn->query(
 
         <h1>Ativos</h1>
 
+        <a href="model/cadastrar_ativo.php" class="botao">+ Novo ativo</a>
+
         <table>
             <tr>
                 <th>Patrimônio</th>
