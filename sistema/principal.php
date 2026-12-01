@@ -1,10 +1,5 @@
 <?php
-session_start();
-
-if (!isset($_SESSION["conectado"]) || $_SESSION["conectado"] !== true) {
-    header("Location: index.php");
-    exit;
-}
+require "sessao.php";
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
