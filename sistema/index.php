@@ -4,6 +4,10 @@ require "config/conexao.php";
 
 $erro = "";
 
+if (isset($_GET["expirada"])) {
+    $erro = "Sessão expirada";
+}
+
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (isset($_POST["login"])) { // verifica se o botão foi clicado
         $email = $_POST["email"];
@@ -20,6 +24,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             if (password_verify($senha, $dados["senha"])) {
                 $_SESSION["conectado"] = true;
                 $_SESSION["nome"] = $dados["nome"];
+                $_SESSION["ultimo_acesso"] = time();
                 header("Location: principal.php");
                 exit;
             }
