@@ -1,3 +1,35 @@
+<?php
+session_start();
+require "config/conexao.php";
+
+$erro = "";
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    if (isset($_POST["login"])) { // verifica se o botão foi clicado
+        $email = $_POST["email"];
+        $senha = $_POST["senha"];
+
+        $stmt = $conn->prepare("SELECT * FROM usuario WHERE email = ?");
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $resultado = $stmt->get_result();
+
+        if ($resultado->num_rows === 1) {
+            $dados = $resultado->fetch_assoc();
+
+            if (password_verify($senha, $dados["senha"])) {
+                $_SESSION["conectado"] = true;
+                $_SESSION["nome"] = $dados["nome"];
+                header("Location: principal.php");
+                exit;
+            }
+        }
+
+        // mesma mensagem se errar o email ou a senha
+        $erro = "Usuário ou senha inválidos";
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -10,6 +42,12 @@
     <div class="caixa-login">
         <h1>Gestão de Ativos</h1>
         <p>Distribuidora Ponto Certo</p>
+
+        <?php
+        if ($erro != "") {
+            echo "<div class='erro'>$erro</div>";
+        }
+        ?>
 
         <form method="post">
             <label>E-mail</label>
