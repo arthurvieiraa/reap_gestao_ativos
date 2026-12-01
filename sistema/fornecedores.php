@@ -23,6 +23,12 @@ $resultado = $conn->query("SELECT * FROM fornecedor ORDER BY nome");
 
         <h1>Fornecedores</h1>
 
+        <?php
+        if (isset($_GET["erro"])) {
+            echo "<div class='erro'>Não é possível excluir este fornecedor, pois ele possui ativos cadastrados.</div>";
+        }
+        ?>
+
         <a href="model/cadastrar_fornecedor.php" class="botao">+ Novo fornecedor</a>
 
         <table>
