@@ -30,12 +30,16 @@ $resultado = $conn->query("SELECT * FROM fornecedor ORDER BY nome");
                 <th>Nome</th>
                 <th>CNPJ</th>
                 <th>Telefone</th>
+                <th>Ações</th>
             </tr>
             <?php while ($row = $resultado->fetch_assoc()) { ?>
                 <tr>
                     <td><?php echo htmlspecialchars($row["nome"]); ?></td>
                     <td><?php echo htmlspecialchars($row["cnpj"]); ?></td>
                     <td><?php echo htmlspecialchars($row["telefone"]); ?></td>
+                    <td>
+                        <a href="model/editar_fornecedor.php?id=<?php echo $row["id_fornecedor"]; ?>">Editar</a>
+                    </td>
                 </tr>
             <?php } ?>
         </table>
