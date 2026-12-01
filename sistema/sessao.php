@@ -1,9 +1,10 @@
 <?php
 session_start();
 
+// caminho completo porque as páginas da pasta model também usam este arquivo
 // se não fez login volta pro login
 if (!isset($_SESSION["conectado"]) || $_SESSION["conectado"] !== true) {
-    header("Location: index.php");
+    header("Location: /sistema/index.php");
     exit;
 }
 
@@ -11,7 +12,7 @@ if (!isset($_SESSION["conectado"]) || $_SESSION["conectado"] !== true) {
 if (time() - $_SESSION["ultimo_acesso"] > 300) {
     session_unset();
     session_destroy();
-    header("Location: index.php?expirada=1");
+    header("Location: /sistema/index.php?expirada=1");
     exit;
 }
 

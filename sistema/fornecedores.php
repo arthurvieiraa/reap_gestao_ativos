@@ -23,6 +23,8 @@ $resultado = $conn->query("SELECT * FROM fornecedor ORDER BY nome");
 
         <h1>Fornecedores</h1>
 
+        <a href="model/cadastrar_fornecedor.php" class="botao">+ Novo fornecedor</a>
+
         <table>
             <tr>
                 <th>Nome</th>
